@@ -1,3 +1,4 @@
+import { requestWebOSFile } from "./useWebOSDocument";
 import {
   DEFAULT_PROJECT_NAME,
   detachProjectCopy,
@@ -692,6 +693,7 @@ export function useProjectFileActions(mapControllerRef: MapControllerRef) {
   };
 
   const handleOpenFromFile = async () => {
+    if (requestWebOSFile("open")) return;
     fileOpenAbortRef.current?.abort();
     const controller = new AbortController();
     fileOpenAbortRef.current = controller;
@@ -2532,6 +2534,7 @@ export function useProjectFileActions(mapControllerRef: MapControllerRef) {
 
   // Serialize saves so overlapping invocations cannot clobber a pending prompt.
   const saveProject = async (options?: { saveAs?: boolean }): Promise<boolean> => {
+    if (requestWebOSFile(options?.saveAs ? "save-as" : "save")) return false;
     if (isSavingRef.current) return false;
     isSavingRef.current = true;
     try {

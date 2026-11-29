@@ -40,6 +40,7 @@ import type { DataUrlLoadState } from "../../hooks/useDataUrlLoader";
 import { wikipediaLang } from "../../lib/knowledge";
 import { isMapClickModeActive } from "../../lib/map-click-modes";
 import { bindNetcdfProfileSamplesToProject } from "../../lib/netcdf-profile-store";
+import { useWebOSDocument } from "../../hooks/useWebOSDocument";
 import { useEmbedBridge } from "../../hooks/useEmbedBridge";
 import { useRasterIdentify } from "../../hooks/useRasterIdentify";
 import { useGlobalRasterIdentify } from "../../hooks/useGlobalRasterIdentify";
@@ -305,6 +306,7 @@ export function DesktopShell({
   // Sync the project with an embedding host (the GeoLibre Jupyter widget) over
   // postMessage. Inert when the app is not embedded.
   useEmbedBridge(mapControllerRef);
+  useWebOSDocument(mapControllerRef);
   // Request/reply + event channel backing the Python scripting API (live
   // queries, processing, map events). Also inert when not embedded.
   useCommandBridge(mapControllerRef, mapReadyGeneration);

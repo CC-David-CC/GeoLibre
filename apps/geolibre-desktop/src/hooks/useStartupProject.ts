@@ -1,4 +1,5 @@
 import {
+  BLANK_BASEMAP,
   createEmptyProject,
   hasImportedDocumentCopyReference,
   mapCrsPreferencePatch,
@@ -199,6 +200,10 @@ export function useStartupProject(): {
   // initializer below and read by the effect that fetches their features.
   const seededLayerIds = useRef<Set<string>>(new Set());
   const [restoring, setRestoring] = useState(() => {
+    if (window.parent !== window && new URLSearchParams(window.location.search).has("webos")) {
+      useAppStore.getState().loadProject(createEmptyProject(undefined, { basemapStyleUrl: BLANK_BASEMAP }), null, { rememberRecent: false });
+      return false;
+    }
     if (inlineProject) {
       const state = useAppStore.getState();
       // Preserve the launch payload for a reload after native access recovers.

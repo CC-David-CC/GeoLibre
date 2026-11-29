@@ -1298,6 +1298,7 @@ export default defineConfig({
     ],
   },
   build: {
+    license: process.env.GEOLIBRE_WEBOS === "1" ? { fileName: "licenses/dependencies.md" } : false,
     target: "esnext",
     // The Earth Engine browser SDK keys EXPORTED_FN_INFO by Function#toString().
     // A second Vite/esbuild minification pass rewrites those functions after
