@@ -1107,6 +1107,18 @@ function pwaPlugin(): Plugin[] {
 export default defineConfig({
   base: APP_BASE,
   plugins: [
+    // The locked vector control constructs a function solely to perform a
+    // native dynamic import. The desktop's CSP permits the import itself.
+    process.env.GEOLIBRE_WEBOS === "1" && {
+      name: "webos-vector-import",
+      enforce: "pre",
+      transform(code, id) {
+        if (!id.includes("/maplibre-gl-vector/dist/VectorControl-") || !id.endsWith(".js")) return;
+        const shim = 'new Function("url", "return import(url)")';
+        if (!code.includes(shim)) throw Error("Review the locked MapLibre vector import shim");
+        return code.replace(shim, "(url => import(/* @vite-ignore */ url))");
+      },
+    },
     ...(PGLITE_CDN ? [pgliteCdnLoaderPlugin()] : []),
     ...(CEREUS_CDN ? [cereusCdnLoaderPlugin()] : []),
     duckdbWasmBundlesPlugin(),
